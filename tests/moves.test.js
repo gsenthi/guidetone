@@ -68,6 +68,21 @@ describe('moves: spelling and voicing',()=>{
     expect(realise('secdom',0).map(c=>c.name).slice(0,4)).toEqual(['Cmaj7','A7/C♯','Dm7','B7/D♯']);
   });
 
+  it('borrowed ii–Vs: a minor 11 and a 13sus4 a whole step below, landing on your own I',()=>{
+    const r=realise('borrow',0);
+    expect(r.map(c=>c.name)).toEqual(['E♭m11','D♭13sus4','Cmaj9','Fm11','E♭13sus4','Cmaj9']);
+    expect(names(r[0].rh)).toBe('D♭ G♭ A♭');expect(names(r[1].lh)).toBe('D♭ C♭');expect(names(r[1].rh)).toBe('G♭ B♭ E♭');
+    for(const pc of KEYS){const c=realise('borrow',pc);for(const [m,s] of [[0,1],[3,4]])expect(((c[m].lh[0].midi-c[s].lh[0].midi)%12+12)%12,`key ${pc}`).toBe(2);
+      expect(c[1].lh[0].midi-c[2].lh[0].midi,`♭II slides down a semitone, key ${pc}`).toBe(1);}
+  });
+
+  it('Mu chords: the 2nd sits a whole step under the 3rd, side by side, in every key',()=>{
+    for(const pc of KEYS){const r=realise('mu',pc);for(const i of [0,2,4,5]){const [n2,n3]=r[i].rh;expect(n3.midi-n2.midi,`key ${pc} ${r[i].name}`).toBe(2);}
+      const b=r.map(c=>c.lh[0].midi);expect([b[1]-b[0],b[2]-b[1],b[3]-b[2]],`bass walks I, 3, 4, 6 in key ${pc}`).toEqual([4,1,4]);}
+    const c=realise('mu',0);expect(c.map(x=>x.name)).toEqual(['Cadd9','Cadd9/E','Fadd9','Fmaj9/A','Gadd9','Cadd9']);
+    expect(names(c[0].rh)).toBe('D E G');expect(names(c[3].rh)).toBe('F G C E');expect(names(realise('mu',6)[2].rh)).toBe('D♭ E♭ G♭');
+  });
+
   it('pentatonic fill: grace note from the ♭3, swoop down to the next chord',()=>{
     const c=realise('smash',0)[0];expect(c.grace.name).toBe('E♭');expect(names(c.fill)).toBe('E D C A');
     for(let i=1;i<c.fill.length;i++)expect(c.fill[i].midi).toBeLessThan(c.fill[i-1].midi);

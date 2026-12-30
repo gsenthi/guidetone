@@ -12,7 +12,7 @@ Most jazz piano learners have the same problems:
 - **Not knowing what to work on today.** Chords, scales, rhythm, reharmonisation and theory all compete for a short practice slot.
 - **Forgetting what was learnt.** A voicing that felt solid last month has quietly gone.
 
-Guide Tone gives you a focused 15-minute session every day built around **moves**: short, playable ideas in the neo-soul and gospel style (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills between chords). You learn one move at a time, from notation: hear it, copy it to five clean reps, then play it from memory, one key at a time until it's in all 12. Older moves come back for recall just before you'd forget them.
+Guide Tone gives you a focused 15-minute session every day built around **moves**: short, playable ideas in the neo-soul and gospel style (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills between chords, borrowed ii–Vs, Mu chords). You learn one move at a time, from notation: hear it, copy it to five clean reps, then play it from memory, one key at a time until it's in all 12. Older moves come back for recall just before you'd forget them.
 
 The original drills across six areas (below) are still in the Library, and Settings → Daily plan switches back to them.
 
@@ -115,7 +115,7 @@ Musical correctness matters more than features here: a wrong enharmonic spelling
 
 - [x] Port to a React + Vite progressive web app
 - [x] Moves: play-first learning of neo-soul and gospel vocabulary, from notation
-- [ ] "My songs": apply moves to a few bars of songs you love, and more moves (Mu chords, borrowed ii–Vs, stacks, runs, approach chords)
+- [ ] "My songs": apply moves to a few bars of songs you love, and more moves (stacks, drop voicings, pentatonic dyads and runs, approach chords)
 - [ ] Sync progress across devices with Supabase
 - [ ] Proper rhythm notation for reading drills (they currently use a counting grid)
 - [ ] Optional Web MIDI input to check chords and timing automatically (Chrome and Edge; self-scoring stays the default)
