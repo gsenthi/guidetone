@@ -40,11 +40,19 @@ export const MOVES={
     how:'Hold each chord for two beats, then fill the gap with the major pentatonic of the key. Smash a grace note from the ♭3 into the 3rd, then swoop down so the line lands on the next chord. In bar 3 the line climbs instead. Keep the left hand steady; the fill is the decoration.',
     plain:[C('Imaj9','1','maj9',4,'1 7','3 5 9'),C('vi9','6','m9',4,'1 b7','b3 5 9'),C('ii9','2','m9',4,'1 b7','b3 5 9'),C('V13','5','13',4,'1 b7','3 13 9')],
     spiced:[C('Imaj9','1','maj9',4,'1 7','3 5 9',{grace:'b3',fill:'3 2 1 6'}),C('vi9','6','m9',4,'1 b7','b3 5 9'),C('ii9','2','m9',4,'1 b7','b3 5 9',{fill:'5 6 1 2',up:true}),C('V13','5','13',4,'1 b7','3 13 9',{grace:'b3',fill:'3 2 1 6'})]},
-  borrow:{fam:'movement',name:'Borrowed ii–Vs into I',bpm:70,lhFollow:true,lhStart:50,
-    how:'Swap your own ii–V for a minor 11 and a 13sus4 a whole step below it, borrowed from another key, and land on your own I. E♭m11 to D♭13sus4 is the ii and I of D♭: the D♭ then slides down a semitone into C, like a tritone sub. Fm11 to E♭13sus4 is borrowed from C minor (its iv and ♭III), and the E♭ falls a minor 3rd into C. Same two shapes each time, just moved: the 13sus4 never resolves to its own key.',
-    plain:[C('ii','2','m7',2,'1','b3 5 b7'),C('V7','5','7',2,'1','3 5 b7'),C('I','1','maj7',4,'1','3 5 7'),C('ii','2','m7',2,'1','b3 5 b7'),C('V7','5','7',2,'1','3 5 b7'),C('I','1','maj7',4,'1','3 5 7')],
-    spiced:[C('♭iii11','b3','m11',2,'1 5','b7 b3 11'),C('♭II13sus4','b2','13sus4',2,'1 b7','11 13 9'),C('Imaj9','1','maj9',4,'1 7','3 5 9'),
-      C('iv11','4','m11',2,'1 5','b7 b3 11'),C('♭III13sus4','b3','13sus4',2,'1 b7','11 13 9'),C('Imaj9','1','maj9',4,'1 7','3 5 9')]},
+  borrow:{fam:'movement',name:'Borrowed ii–Vs into I',bpm:70,
+    how:'Take a ii–V from another key, a minor 7th then a dominant 7th a 4th above it, and resolve it to your own I instead. From E♭: Fm7 to B♭7, the backdoor. From G♭: A♭m7 to D♭7, the tritone sub, which slides down a semitone into C. From D♭: E♭m7 to A♭7, a warm gospel resolution. Learn them plain first; the spiced version colours each pair (m9 to 13, m9 to 9♯11, and m11 to 13sus4).',
+    plain:[C('iv7','4','m7',2,'1','b3 5 b7'),C('♭VII7','b7','7',2,'1','3 5 b7'),C('I','1','maj7',4,'1','3 5 7'),
+      C('♭vi7','b6','m7',2,'1','b3 5 b7'),C('♭II7','b2','7',2,'1','3 5 b7'),C('I','1','maj7',4,'1','3 5 7'),
+      C('♭iii7','b3','m7',2,'1','b3 5 b7'),C('♭VI7','b6','7',2,'1','3 5 b7'),C('I','1','maj7',4,'1','3 5 7')],
+    spiced:[C('iv9','4','m9',2,'1 b7','b3 5 9'),C('♭VII13','b7','13',2,'1 b7','3 13 9'),C('Imaj9','1','maj9',4,'1 7','3 5 9'),
+      C('♭vi9','b6','m9',2,'1 b7','b3 5 9'),C('♭II9♯11','b2','9♯11',2,'1 b7','3 #11 9'),C('Imaj9','1','maj9',4,'1 7','3 5 9'),
+      C('♭iii11','b3','m11',2,'1 5','b7 b3 11'),C('♭VI13sus4','b6','13sus4',2,'1 b7','11 13 9'),C('I6/9','1','6/9',4,'1 5','6 9 3')]},
+  parallel:{fam:'movement',name:'Chords from the parallel minor',bpm:70,
+    how:'Stay in C major but borrow chords from C minor. The vi becomes ♭VI (A♭maj9); the IV turns minor for two beats (Fmaj9 to Fm6, the A falling to A♭); and the V is replaced by ♭III and ♭VII (E♭maj9, B♭13), which lift you back home. Each borrowed chord brings a flat from the minor key: listen for that darker colour, then the light when C major returns.',
+    plain:[C('I','1','maj7',4,'1','3 5 7'),C('vi','6','m7',4,'1','b3 5 b7'),C('IV','4','maj7',4,'1','3 5 7'),C('iii','3','m7',2,'1','b3 5 b7'),C('V7','5','7',2,'1','3 5 b7'),C('I','1','maj7',4,'1','3 5 7')],
+    spiced:[C('Imaj9','1','maj9',4,'1 7','3 5 9'),C('♭VImaj9','b6','maj9',4,'1 7','3 5 9'),C('IVmaj9','4','maj9',2,'1 7','3 5 9'),C('iv6','4','m6',2,'1 5','b3 6 1'),
+      C('♭IIImaj9','b3','maj9',2,'1 7','3 5 9'),C('♭VII13','b7','13',2,'1 b7','3 13 9'),C('Imaj9','1','maj9',4,'1 7','3 5 9')]},
   mu:{fam:'colour',name:'Mu chords',bpm:72,lhFollow:true,lhStart:43,
     how:'A Mu chord (Steely Dan’s name for it) is a major triad with the 2nd added right next to the 3rd, a whole step below it: C D E G. That rub is the shimmer, so keep the 2 and 3 side by side in the right hand. Put the 3rd in the bass for a softer, rising version (Cadd9/E), and add the major 7th on top of that for the lush one (Fmaj9/A). The bass walks up I, 3, 4, 6, 5 and home.',
     plain:[C('I','1','',2,'1 5','3 5 1'),C('I','1','',2,'1 5','3 5 1'),C('IV','4','',4,'1 5','3 5 1'),C('IV','4','',2,'1 5','3 5 1'),C('V','5','',2,'1 5','3 5 1'),C('I','1','',4,'1 5','3 5 1')],
@@ -59,7 +67,7 @@ export const MOVES={
 };
 export const FAMILY={colour:'Colour',movement:'Movement',fills:'Fills',warmup:'Warm-up'};
 /* The order focus moves arrive in: one a week, each building on the last. */
-export const MOVE_ORDER=['ext251','sus','ttslide','gospel','upper','smash','borrow','mu'];
+export const MOVE_ORDER=['ext251','sus','ttslide','gospel','upper','smash','borrow','parallel','mu'];
 export const WARMUP='secdom';
 
 /* A note spelt for the staff: name for display, letter + accidental for notation, pitch class. */

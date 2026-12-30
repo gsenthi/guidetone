@@ -12,7 +12,7 @@ Most jazz piano learners have the same problems:
 - **Not knowing what to work on today.** Chords, scales, rhythm, reharmonisation and theory all compete for a short practice slot.
 - **Forgetting what was learnt.** A voicing that felt solid last month has quietly gone.
 
-Guide Tone gives you a focused 15-minute session every day built around **moves**: short, playable ideas in the neo-soul and gospel style (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills between chords, borrowed ii–Vs, Mu chords). You learn one move at a time, from notation: hear it, copy it to five clean reps, then play it from memory, one key at a time until it's in all 12. Older moves come back for recall just before you'd forget them.
+Guide Tone gives you a focused 15-minute session every day built around **moves**: short, playable ideas in the neo-soul and gospel style (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills between chords, borrowed ii–Vs, chords from the parallel minor, Mu chords). You learn one move at a time, from notation: hear it, copy it to five clean reps, then play it from memory, one key at a time until it's in all 12. Older moves come back for recall just before you'd forget them.
 
 The original drills across six areas (below) are still in the Library, and Settings → Daily plan switches back to them.
 
