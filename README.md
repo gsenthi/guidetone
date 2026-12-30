@@ -30,6 +30,7 @@ The original drills across six areas (below) are still in the Library, and Setti
 ## Features
 
 - **Moves.** Each move is a short example with a plain and a spiced version on a grand staff, with playback and a loop with the click. Learnt one key at a time: copy to five clean reps, then from memory.
+- **Terms.** A searchable dictionary of 51 terms (diatonic, secondary dominant, tritone sub, modal interchange, upper-structure triad…), with examples spelt in any key and links to the moves that practise them.
 - **A focused session.** Two minutes of secondary-dominant warm-up, ten on one focus move, then recall.
 - **Daily plan.** A key of the day and a timed session (10, 15, 20 or 30 minutes) split across areas, with a reason shown for every choice.
 - **Spaced repetition.** Score each item 1–10. Low scores bring it back sooner; high scores push it further away.
@@ -93,7 +94,7 @@ src/
   engine/       The item catalogue, daily planner, spaced repetition and storage
   audio/        Synth and metronome
   components/   Shared widgets, and cards/ with one component per drill type
-  views/        Today, Session, Library, Progress and Settings screens
+  views/        Today, Session, Library, Terms, Progress and Settings screens
 tests/          Theory and scheduler tests, plus a parity test against the prototype
 prototype/      The original single-file version, kept as the behavioural reference
 public/         App icons
@@ -103,9 +104,10 @@ public/         App icons
 
 ## Testing
 
-`npm test` runs three suites:
+`npm test` runs four suites:
 
 - **`tests/moves.test.js`** checks every move in all 12 keys: spelling, where the hands sit, the voice-leading each move depends on, the notation it produces, and the learn → recall loop.
+- **`tests/terms.test.js`** checks the dictionary: every link points somewhere and every example spells cleanly in all 12 keys.
 - **`tests/theory.test.js`** checks spelling, chord voicings, reharm spellings, guide-tone voice-leading, the daily planner and the 1–10 scheduling rules.
 - **`tests/parity.test.js`** runs the original prototype and checks that the app still gives identical spellings, voicings, curricula, rhythm-reading scores and daily plans.
 

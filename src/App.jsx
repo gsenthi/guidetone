@@ -7,9 +7,10 @@ import {Library} from './views/Library.jsx';
 import {Progress} from './views/Progress.jsx';
 import {Settings} from './views/Settings.jsx';
 import {MoveSession,MovePractice} from './views/MoveSession.jsx';
+import {Terms} from './views/Terms.jsx';
 
-const VIEWS={today:Today,session:Session,summary:Summary,library:Library,progress:Progress,settings:Settings,moves:MoveSession,move:MovePractice};
-const TABS=[['today','Today'],['library','Library'],['progress','Progress'],['settings','Settings']];
+const VIEWS={today:Today,session:Session,summary:Summary,library:Library,progress:Progress,settings:Settings,moves:MoveSession,move:MovePractice,terms:Terms};
+const TABS=[['today','Today'],['library','Library'],['terms','Terms'],['progress','Progress'],['settings','Settings']];
 
 export function App(){useSyncExternalStore(subscribe,getVersion);
   useLayoutEffect(()=>{document.documentElement.dataset.look=state.settings.look||'colour';});
