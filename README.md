@@ -12,7 +12,9 @@ Most jazz piano learners have the same problems:
 - **Not knowing what to work on today.** Chords, scales, rhythm, reharmonisation and theory all compete for a short practice slot.
 - **Forgetting what was learnt.** A voicing that felt solid last month has quietly gone.
 
-Guide Tone gives you a focused 15-minute warm-up every day. It picks a key of the day, chooses what is due, weak or neglected across six areas, and uses spaced repetition so material comes back just before you would forget it.
+Guide Tone gives you a focused 15-minute session every day built around **moves**: short, playable ideas in the neo-soul and gospel style (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills between chords). You learn one move at a time, from notation: hear it, copy it to five clean reps, then play it from memory, one key at a time until it's in all 12. Older moves come back for recall just before you'd forget them.
+
+The original drills across six areas (below) are still in the Library, and Settings → Daily plan switches back to them.
 
 ## What you practise
 
@@ -27,6 +29,8 @@ Guide Tone gives you a focused 15-minute warm-up every day. It picks a key of th
 
 ## Features
 
+- **Moves.** Each move is a short example with a plain and a spiced version on a grand staff, with playback and a loop with the click. Learnt one key at a time: copy to five clean reps, then from memory.
+- **A focused session.** Two minutes of secondary-dominant warm-up, ten on one focus move, then recall.
 - **Daily plan.** A key of the day and a timed session (10, 15, 20 or 30 minutes) split across areas, with a reason shown for every choice.
 - **Spaced repetition.** Score each item 1–10. Low scores bring it back sooner; high scores push it further away.
 - **Tempo ladders.** Scales, patterns and progressions speed up when you play them cleanly and slow down when they fall apart.
@@ -76,6 +80,7 @@ Progress is stored per web address, so moving to a new address starts empty. Use
 - [React](https://react.dev) and [Vite](https://vite.dev)
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app) for installation and offline support
 - The Web Audio API for the synth and metronome
+- [abcjs](https://www.abcjs.net) for notation
 - [Vitest](https://vitest.dev) for tests
 - No backend: progress is saved in `localStorage`
 
@@ -98,8 +103,9 @@ public/         App icons
 
 ## Testing
 
-`npm test` runs two suites:
+`npm test` runs three suites:
 
+- **`tests/moves.test.js`** checks every move in all 12 keys: spelling, where the hands sit, the voice-leading each move depends on, the notation it produces, and the learn → recall loop.
 - **`tests/theory.test.js`** checks spelling, chord voicings, reharm spellings, guide-tone voice-leading, the daily planner and the 1–10 scheduling rules.
 - **`tests/parity.test.js`** runs the original prototype and checks that the app still gives identical spellings, voicings, curricula, rhythm-reading scores and daily plans.
 
@@ -108,6 +114,8 @@ Musical correctness matters more than features here: a wrong enharmonic spelling
 ## Roadmap
 
 - [x] Port to a React + Vite progressive web app
+- [x] Moves: play-first learning of neo-soul and gospel vocabulary, from notation
+- [ ] "My songs": apply moves to a few bars of songs you love, and more moves (Mu chords, borrowed ii–Vs, stacks, runs, approach chords)
 - [ ] Sync progress across devices with Supabase
 - [ ] Proper rhythm notation for reading drills (they currently use a counting grid)
 - [ ] Optional Web MIDI input to check chords and timing automatically (Chrome and Edge; self-scoring stays the default)

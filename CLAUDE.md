@@ -17,13 +17,25 @@ Guide tones are the 3rd and 7th: the two notes that define a chord and lead smoo
 ## Running and testing
 
 - `npm install`, then `npm run dev` for a local server with hot reload (StackBlitz runs this automatically). `npm run build` produces `dist/`; `npm run preview` serves it with the service worker on.
-- `npm test` runs Vitest: `tests/theory.test.js` (regression checks on the theory engine and scheduler) and `tests/parity.test.js` (runs the prototype's inline script headless via its `globalThis.__WS` export and compares spellings, voicings, curricula, reading scores and daily plans with the ported modules). Keep both passing. If behaviour is changed on purpose, the parity test will flag it: update or retire the relevant check rather than the prototype.
+- `npm test` runs Vitest: `tests/moves.test.js` (every move in all 12 keys, its notation and the learning loop), `tests/theory.test.js` (regression checks on the theory engine and scheduler) and `tests/parity.test.js` (runs the prototype's inline script headless via its `globalThis.__WS` export and compares spellings, voicings, curricula, reading scores and daily plans with the ported modules). Keep all three passing. If behaviour is changed on purpose, the parity test will flag it: update or retire the relevant check rather than the prototype.
 - Vercel: import the repo and it builds with the defaults in `vercel.json` (`npm run build` → `dist`). Pushes to `main` redeploy.
 - Progress is stored in `localStorage` under `guidetone.v1` (it falls back to reading the older `woodshed.v1` key from the prototype). Settings → "Back up your progress" gives a JSON blob that can be pasted into Restore on another origin.
 
 ## Product shape
 
-Six practice areas ("domains"), each with items in all 12 keys:
+### Moves: the default daily plan
+Ganesh found the original drills weren't sticking: too many areas, too little playing, answers revealed rather than recalled. The default plan (Settings → Daily plan → Moves) is now built around **moves**: short, playable ideas in the neo-soul / gospel style he is aiming for (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills). Each is a 4-bar example with a **plain** and a **spiced** version, shown on a grand staff (he reads notation).
+
+- A session is 15 minutes: a 2-minute warm-up (`secdom`, in a key that moves round the circle of 4ths daily), ~10 minutes on **one focus move**, and recall of older moves.
+- The focus move is learnt one key at a time along `KEY_PATH` (C, F, G, B♭, D, E♭, A, A♭, E, D♭, B, G♭): hear and read it, copy it to 5 clean reps (counted, not scored 1–10), then play it from memory over the plain chord symbols and check. A key learnt from memory comes back for recall after a day, then at intervals ×2.5; a miss resets to a day.
+- A move is "solid" after 3 keys; the focus then moves to the next in `MOVE_ORDER` (one a week is the intent).
+- Moves live in `src/theory/moves.js`: chord roots and fill notes are key degrees, voicings are intervals above the chord root, names are templates (`{R}` root, `{B}` bass note played, `{R:b7}` a chord tone) so slash-chord names always match the staff. For moves only, an F♭/C♭/E♯/B♯ root falls back to the simpler name only when its chord would need a double accidental (so B major's ♯iv°7 is E♯°7, but G♭'s minor iv is Bm6).
+- `src/theory/abc.js` turns a realised move into ABC notation for abcjs (key signature, engraving-rule accidentals, chord symbols above, Roman numerals below). `tests/moves.test.js` checks spelling, voicing and notation in all 12 keys and the learning loop.
+- The worksheets Ganesh shared (Open Studio: pentatonic fills between chords, borrowed chords, four-part/drop voicings, G7 colours, Mu chords, secondary-dominant warm-ups) set the style. Write original examples on those ideas; don't copy the sheets note for note.
+- Next steps agreed: (2) "my songs": enter a few bars of chords from a song he loves and apply moves to them; more moves (Mu/Moo chords, borrowed ii–Vs into an unexpected I, stacks, dyads and runs, approach chords). (3) Spaced recall across keys and moves, ear training.
+
+### Classic drills
+The original plan is still there (Settings → Daily plan → Classic drills, and every area in the Library). Six practice areas ("domains"), each with items in all 12 keys:
 
 | Domain | id prefix | What it drills |
 |---|---|---|
@@ -68,7 +80,8 @@ Item ids are `<prefix>:<sub>:<pitch-class>` (pitch class 0 = C … 11 = B), exce
 ### Code layout
 - `src/theory/`: notes and spelling (`notes.js`), `QUAL`, chords in a key (`chords.js`), `TECH`, `CYC`/`QZ`, `SCALE`/`PAT`, rhythm drills, and voicing. Pure functions only.
 - `src/engine/`: the item catalogue and curricula, storage (`store.js` holds `state`), scores, `review`, the planner, the mixed-reharm unlock, quiz weighting and reading evaluation.
-- `src/audio/`: the synth and the look-ahead metronome.
+- `src/audio/`: the synth, the look-ahead metronome, and `moves.js` (plays a realised move, optionally looping with a click on 2 and 4; `stopPlayback()` also ends a loop).
+- Moves: `src/theory/moves.js` + `abc.js`, `src/engine/moves.js` (progress, recall scheduling, `movePlan`), `src/components/Notation.jsx` (abcjs, loaded on demand; wraps to 2 bars a line on phones), `src/components/cards/MoveCards.jsx` (focus, recall and warm-up cards), `src/views/MoveSession.jsx` (the session and library practice).
 - `src/components/`: shared widgets (`common.jsx`: keyboard, bars, folds, rate row, metronome strip, circle) and `cards/`, one component per card type. `src/views/` holds the six screens.
 - `src/ui.js` holds screen state that isn't saved (`UI`: view, the live card's scratch state, library selection). Handlers mutate `state`/`UI` and call `render()`, which re-renders the app, just as the prototype did. A new card gets fresh `UI.card` state when the item changes.
 
@@ -80,10 +93,11 @@ Settings → Look also offers **Black & white** (`settings.look: 'mono'`, applie
 ## Roadmap
 
 1. ~~Port to React + Vite PWA~~ (done: see "Code layout").
-2. Supabase sync of `state`, so progress follows Ganesh across devices.
-3. Proper rhythm notation for reading drills, which currently use a counting grid.
-4. Optional Web MIDI input to auto-check chords and timing (Chrome/Edge only; keep self-rating as the default).
-5. Ideas raised but not built: Jazz Ear integration for ear-training items; tune-based drills (play a standard's changes in a new key).
+2. Moves, step 2: "my songs" (apply moves to bars of songs Ganesh loves) and more moves; then spaced recall across keys and ear training (see "Moves").
+3. Supabase sync of `state`, so progress follows Ganesh across devices.
+4. Proper rhythm notation for reading drills, which currently use a counting grid.
+5. Optional Web MIDI input to auto-check chords and timing (Chrome/Edge only; keep self-rating as the default).
+6. Ideas raised but not built: Jazz Ear integration for ear-training items; tune-based drills (play a standard's changes in a new key).
 
 ## Known limitations
 - Audio is a simple Web Audio synth, not sampled piano.

@@ -35,5 +35,7 @@ export default defineConfig({
       },
     }),
   ],
+  // abcjs (notation) is ~510 kB and loads in its own chunk when a staff is first shown.
+  build:{chunkSizeWarningLimit:600},
   test:{include:['tests/**/*.test.js']},
 });
