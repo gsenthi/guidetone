@@ -24,7 +24,7 @@ Guide tones are the 3rd and 7th: the two notes that define a chord and lead smoo
 ## Product shape
 
 ### Moves: the default daily plan
-Ganesh found the original drills weren't sticking: too many areas, too little playing, answers revealed rather than recalled. The default plan (Settings → Daily plan → Moves) is now built around **moves**: short, playable ideas in the neo-soul / gospel style he is aiming for (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills). Each is a 4-bar example with a **plain** and a **spiced** version, shown on a grand staff (he reads notation).
+Ganesh found the original drills weren't sticking: too many areas, too little playing, answers revealed rather than recalled. The default plan (Settings → Daily plan → Moves) is now built around **moves**: short, playable ideas in the neo-soul / gospel style he is aiming for (extensions, sus chords, tritone subs, slide chords, gospel walk-ups, upper-structure triads, pentatonic fills, borrowed ii–Vs, Mu chords). Each is a 4-bar example with a **plain** and a **spiced** version, shown on a grand staff (he reads notation).
 
 - A session is 15 minutes: a 2-minute warm-up (`secdom`, in a key that moves round the circle of 4ths daily), ~10 minutes on **one focus move**, and recall of older moves.
 - The focus move is learnt one key at a time along `KEY_PATH` (C, F, G, B♭, D, E♭, A, A♭, E, D♭, B, G♭): hear and read it, copy it to 5 clean reps (counted, not scored 1–10), then play it from memory over the plain chord symbols and check. A key learnt from memory comes back for recall after a day, then at intervals ×2.5; a miss resets to a day.
@@ -32,7 +32,7 @@ Ganesh found the original drills weren't sticking: too many areas, too little pl
 - Moves live in `src/theory/moves.js`: chord roots and fill notes are key degrees, voicings are intervals above the chord root, names are templates (`{R}` root, `{B}` bass note played, `{R:b7}` a chord tone) so slash-chord names always match the staff. For moves only, an F♭/C♭/E♯/B♯ root falls back to the simpler name only when its chord would need a double accidental (so B major's ♯iv°7 is E♯°7, but G♭'s minor iv is Bm6).
 - `src/theory/abc.js` turns a realised move into ABC notation for abcjs (key signature, engraving-rule accidentals, chord symbols above, Roman numerals below). `tests/moves.test.js` checks spelling, voicing and notation in all 12 keys and the learning loop.
 - The worksheets Ganesh shared (Open Studio: pentatonic fills between chords, borrowed chords, four-part/drop voicings, G7 colours, Mu chords, secondary-dominant warm-ups) set the style. Write original examples on those ideas; don't copy the sheets note for note.
-- Next steps agreed: (2) "my songs": enter a few bars of chords from a song he loves and apply moves to them; more moves (Mu/Moo chords, borrowed ii–Vs into an unexpected I, stacks, dyads and runs, approach chords). (3) Spaced recall across keys and moves, ear training.
+- Next steps agreed: (2) "my songs": enter a few bars of chords from a song he loves and apply moves to them; more moves (stacks, four-part harmony into drop voicings, pentatonic dyads and runs, more G7 colours, approach chords). Borrowed ii–Vs and Mu chords are done (`borrow`, `mu`). (3) Spaced recall across keys and moves, ear training.
 
 ### Classic drills
 The original plan is still there (Settings → Daily plan → Classic drills, and every area in the Library). Six practice areas ("domains"), each with items in all 12 keys:
