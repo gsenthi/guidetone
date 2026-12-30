@@ -68,12 +68,25 @@ describe('moves: spelling and voicing',()=>{
     expect(realise('secdom',0).map(c=>c.name).slice(0,4)).toEqual(['Cmaj7','A7/C♯','Dm7','B7/D♯']);
   });
 
-  it('borrowed ii–Vs: a minor 11 and a 13sus4 a whole step below, landing on your own I',()=>{
+  it('borrowed ii–Vs: a m7 then a dominant 7th a 4th above, from three keys, resolving to your own I',()=>{
+    const p=realise('borrow',0,'plain');
+    expect(p.map(c=>c.name)).toEqual(['Fm7','B♭7','Cmaj7','A♭m7','D♭7','Cmaj7','E♭m7','A♭7','Cmaj7']);
     const r=realise('borrow',0);
-    expect(r.map(c=>c.name)).toEqual(['E♭m11','D♭13sus4','Cmaj9','Fm11','E♭13sus4','Cmaj9']);
-    expect(names(r[0].rh)).toBe('D♭ G♭ A♭');expect(names(r[1].lh)).toBe('D♭ C♭');expect(names(r[1].rh)).toBe('G♭ B♭ E♭');
-    for(const pc of KEYS){const c=realise('borrow',pc);for(const [m,s] of [[0,1],[3,4]])expect(((c[m].lh[0].midi-c[s].lh[0].midi)%12+12)%12,`key ${pc}`).toBe(2);
-      expect(c[1].lh[0].midi-c[2].lh[0].midi,`♭II slides down a semitone, key ${pc}`).toBe(1);}
+    expect(r.map(c=>c.name)).toEqual(['Fm9','B♭13','Cmaj9','A♭m9','D♭9♯11','Cmaj9','E♭m11','A♭13sus4','C6/9']);
+    expect(names(r[4].lh)).toBe('D♭ C♭');expect(names(r[4].rh)).toBe('F G E♭');
+    for(const pc of KEYS)for(const w of ['plain','spiced']){const c=realise('borrow',pc,w),pcOf=n=>n.midi%12;
+      for(const i of [0,3,6])expect(((pcOf(c[i+1].lh[0])-pcOf(c[i].lh[0]))%12+12)%12,`ii to V is a 4th up, key ${pc}`).toBe(5);
+      expect(((pcOf(c[4].lh[0])-pc)%12+12)%12,`the tritone sub sits a semitone above I, key ${pc}`).toBe(1);}
+  });
+
+  it('parallel minor: ♭VI, iv, ♭III and ♭VII borrowed into the major key',()=>{
+    const r=realise('parallel',0);
+    expect(r.map(c=>c.name)).toEqual(['Cmaj9','A♭maj9','Fmaj9','Fm6','E♭maj9','B♭13','Cmaj9']);
+    for(const pc of KEYS){const c=realise('parallel',pc);
+      // the IV turns minor: its 3rd falls a semitone
+      const m3=c[2].rh.find(n=>n.pc===(pc+9)%12),m3b=c[3].rh.find(n=>n.pc===(pc+8)%12);expect(m3.midi-m3b.midi,`key ${pc}`).toBe(1);
+      expect([1,4,5].map(i=>((c[i].lh[0].midi-pc)%12+12)%12)).toEqual([8,3,10]);}
+    expect(realise('parallel',11).map(c=>c.name).slice(1,6)).toEqual(['Gmaj9','Emaj9','Em6','Dmaj9','A13']);
   });
 
   it('Mu chords: the 2nd sits a whole step under the 3rd, side by side, in every key',()=>{
