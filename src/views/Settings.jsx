@@ -14,6 +14,7 @@ export function Settings(){const S=state.settings;const backup=useRef(null),rest
   return <>
     <h2 className="sec">Settings</h2>
     <div className="set">
+      <div className="field"><span className="lab">Daily plan</span><p className="help">Moves: one focus move a day, played from notation, copied to five clean reps and then from memory, one key at a time. Classic: the original spread of drills across six areas.</p><Choice opts={[['moves','Moves'],['classic','Classic drills']]} on={v=>(S.plan||'moves')===v} pick={v=>set(()=>{S.plan=v;})}/></div>
       <div className="field"><span className="lab">Warm-up length</span><Choice opts={[10,15,20,30].map(n=>[n,`${n} minutes`])} on={n=>S.len===n} pick={n=>set(()=>{S.len=n;},true)}/></div>
       <div className="field"><span className="lab">Focus</span><p className="help">How much weight each area gets when the planner builds your day. Zero leaves it out completely.</p>
         {DOMS.map(d=><Slider key={d} label={DNAME[d]} get={()=>state.settings.w[d]} min={0} max={3} step={.5} fmt={v=>v.toFixed(1)} onv={v=>{state.settings.w[d]=v;state.plan=null;save();}}/>)}</div>

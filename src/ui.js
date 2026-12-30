@@ -3,7 +3,7 @@ import {stopPlayback} from './audio/synth.js';
 
 /* Screen state that isn't saved: current view, the live card's scratch state, library selection.
    Handlers mutate it (and the saved state) then call render(), which re-renders the app. */
-export const UI={view:'today',adhoc:null,card:{},cardId:null,read:{phase:'idle'},summary:null,lib:{d:'chords',sub:'maj7',key:0},confirmReset:false,toast:null};
+export const UI={view:'today',adhoc:null,card:{},cardId:null,read:{phase:'idle'},summary:null,lib:{d:'moves',sub:'maj7',key:0},confirmReset:false,toast:null};
 
 const subs=new Set();let version=0;
 export const subscribe=fn=>{subs.add(fn);return()=>subs.delete(fn);};

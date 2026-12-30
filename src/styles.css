@@ -308,3 +308,14 @@ button.bc:hover{background:var(--sunk)}
 [data-look="mono"] .cell.m2,[data-look="mono"] .dot.m2,[data-look="mono"] .legend i.m2{background:var(--h2)}
 [data-look="mono"] .cell.m3,[data-look="mono"] .dot.m3,[data-look="mono"] .legend i.m3,[data-look="mono"] .cal i.l3{background:#000}
 [data-look="mono"] .cell.due,[data-look="mono"] .legend i.due{outline:2px solid #000;outline-offset:1px}
+
+/* Moves: notation, clean-rep boxes, key progress dots */
+.notation{color:var(--ink);background:var(--surface);overflow:hidden;margin:2px 0}
+.notation svg{display:block;max-width:100%;height:auto}
+.reps{display:flex;gap:6px}
+.reps i{width:26px;height:26px;border-radius:6px;background:var(--unseen);box-shadow:inset 0 0 0 1px var(--line);display:block}
+.reps i.on{background:var(--accent);box-shadow:none}
+.moverow{white-space:nowrap}
+.moverow .dot{margin-right:3px}
+[data-look="mono"] .reps i{background:#FFF;box-shadow:inset 0 0 0 1px #000}
+[data-look="mono"] .reps i.on{background:#000}

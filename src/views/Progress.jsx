@@ -1,5 +1,7 @@
 import {Fragment} from 'react';
-import {CYCLE4,QZ_NAME,keyName} from '../theory/index.js';
+import {CYCLE4,QZ_NAME,keyName,MOVES,MOVE_ORDER} from '../theory/index.js';
+import {REPS} from '../engine/moves.js';
+import {openMove} from './MoveSession.jsx';
 import {state} from '../engine/store.js';
 import {ITEMS,CURR,DNAME,PFXS,LIB_SUBS} from '../engine/catalogue.js';
 import {sv,mastery,mBand,toScore} from '../engine/scores.js';
@@ -17,7 +19,12 @@ export function Progress(){const today=dayNum();const week=state.log.filter(l=>t
   return <>
     <Stats rows={[[streak(),'day streak'],[week,'minutes this week'],[state.log.length,'sessions'],[`${started}/${total}`,'items started']]}/>
     <div className="field" style={{marginTop:16}}><span className="eyebrow">Last 4 weeks</span><div className="cal">{cal}</div></div>
-    {!started?<div className="empty" style={{marginTop:22}}>Nothing rated yet. Each item you rate fills in a square below, coloured by how solid it is. Start today’s warm-up to see the map come alive.</div>:null}
+    {!started&&!Object.keys(state.moves||{}).length?<div className="empty" style={{marginTop:22}}>Nothing rated yet. Each item you rate fills in a square below, coloured by how solid it is. Start today’s warm-up to see the map come alive.</div>:null}
+    <h2 className="sec">Moves</h2>
+    <div className="legend"><span><i/>not started</span><span><i className="m0"/>copying</span><span><i className="m1"/>5 clean reps</span><span><i className="m3"/>learnt from memory</span><span><i className="m3 due"/>due for recall</span></div>
+    <div className="heat"><table><thead><tr><th/>{CYCLE4.map(pc=><th key={pc}>{keyName(pc,'maj')}</th>)}</tr></thead>
+      <tbody>{MOVE_ORDER.map(id=><tr key={id}><th>{MOVES[id].name}</th>{CYCLE4.map(pc=>{const k=state.moves[id]?.keys?.[pc];
+        return <td key={pc}><button className={`cell ${k?.learnt?'m3':k?.reps>=REPS?'m1':k?.reps?'m0':''}${k?.learnt&&k.due<=today?' due':''}`} title={`${MOVES[id].name} in ${keyName(pc,'maj')}${k?.learnt?' · learnt':k?.reps?` · ${k.reps} clean reps`:' · not started'}`} aria-label={`${MOVES[id].name} in ${keyName(pc,'maj')}`} onClick={()=>openMove(id,pc)}/></td>;})}</tr>)}</tbody></table></div>
     <div className="legend" style={{marginTop:22}}><span><i/>not started</span><span><i className="m0"/>1–3</span><span><i className="m1"/>4–6</span><span><i className="m2"/>7–8</span><span><i className="m3"/>9–10</span><span><i className="m3 due"/>due for review</span></div>
     {['circle','chords','progressions','scales','patterns'].map(d=><Fragment key={d}><h2 className="sec">{DNAME[d]}</h2>
       <div className="heat"><table><thead><tr><th/>{CYCLE4.map(pc=><th key={pc}>{keyName(pc,'maj')}</th>)}</tr></thead>
