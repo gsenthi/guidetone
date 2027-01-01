@@ -8,3 +8,4 @@ export * from './rhythm.js';
 export * from './voicing.js';
 export * from './moves.js';
 export * from './abc.js';
+export * from './terms.js';

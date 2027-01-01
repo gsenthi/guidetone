@@ -17,7 +17,7 @@ Guide tones are the 3rd and 7th: the two notes that define a chord and lead smoo
 ## Running and testing
 
 - `npm install`, then `npm run dev` for a local server with hot reload (StackBlitz runs this automatically). `npm run build` produces `dist/`; `npm run preview` serves it with the service worker on.
-- `npm test` runs Vitest: `tests/moves.test.js` (every move in all 12 keys, its notation and the learning loop), `tests/theory.test.js` (regression checks on the theory engine and scheduler) and `tests/parity.test.js` (runs the prototype's inline script headless via its `globalThis.__WS` export and compares spellings, voicings, curricula, reading scores and daily plans with the ported modules). Keep all three passing. If behaviour is changed on purpose, the parity test will flag it: update or retire the relevant check rather than the prototype.
+- `npm test` runs Vitest: `tests/moves.test.js` (every move in all 12 keys, its notation and the learning loop), `tests/terms.test.js` (the dictionary's links and examples), `tests/theory.test.js` (regression checks on the theory engine and scheduler) and `tests/parity.test.js` (runs the prototype's inline script headless via its `globalThis.__WS` export and compares spellings, voicings, curricula, reading scores and daily plans with the ported modules). Keep them all passing. If behaviour is changed on purpose, the parity test will flag it: update or retire the relevant check rather than the prototype.
 - Vercel: import the repo and it builds with the defaults in `vercel.json` (`npm run build` → `dist`). Pushes to `main` redeploy.
 - Progress is stored in `localStorage` under `guidetone.v1` (it falls back to reading the older `woodshed.v1` key from the prototype). Settings → "Back up your progress" gives a JSON blob that can be pasted into Restore on another origin.
 
@@ -33,6 +33,9 @@ Ganesh found the original drills weren't sticking: too many areas, too little pl
 - `src/theory/abc.js` turns a realised move into ABC notation for abcjs (key signature, engraving-rule accidentals, chord symbols above, Roman numerals below). `tests/moves.test.js` checks spelling, voicing and notation in all 12 keys and the learning loop.
 - The worksheets Ganesh shared (Open Studio: pentatonic fills between chords, borrowed chords, four-part/drop voicings, G7 colours, Mu chords, secondary-dominant warm-ups) set the style. Write original examples on those ideas; don't copy the sheets note for note.
 - Next steps agreed: (2) "my songs": enter a few bars of chords from a song he loves and apply moves to them; more moves (stacks, four-part harmony into drop voicings, pentatonic dyads and runs, more G7 colours, approach chords). Done: `borrow` (true m7–7 ii–Vs borrowed from E♭, G♭ and D♭, resolving to I; the spiced version colours them, including the m11 → 13sus4 sound from the sheet), `parallel` (♭VI, iv, ♭III, ♭VII from the parallel minor) and `mu`. (3) Spaced recall across keys and moves, ear training.
+
+### Terms
+A quick-reference dictionary (the Terms tab), not part of the daily plan: 51 terms in four areas (basics, chords & voicings, movement & reharm, rhythm & fills), with search. Definitions use C for their examples; terms with an `ex` progression show it spelt by `chordsInKey` in whichever key is picked, with Hear it. `move` links to the move that practises the idea, `also` to related terms. Content is in `src/theory/terms.js`; `tests/terms.test.js` checks links, chord qualities and spelling in all 12 keys.
 
 ### Classic drills
 The original plan is still there (Settings → Daily plan → Classic drills, and every area in the Library). Six practice areas ("domains"), each with items in all 12 keys:
@@ -81,7 +84,7 @@ Item ids are `<prefix>:<sub>:<pitch-class>` (pitch class 0 = C … 11 = B), exce
 - `src/theory/`: notes and spelling (`notes.js`), `QUAL`, chords in a key (`chords.js`), `TECH`, `CYC`/`QZ`, `SCALE`/`PAT`, rhythm drills, and voicing. Pure functions only.
 - `src/engine/`: the item catalogue and curricula, storage (`store.js` holds `state`), scores, `review`, the planner, the mixed-reharm unlock, quiz weighting and reading evaluation.
 - `src/audio/`: the synth, the look-ahead metronome, and `moves.js` (plays a realised move, optionally looping with a click on 2 and 4; `stopPlayback()` also ends a loop).
-- Moves: `src/theory/moves.js` + `abc.js`, `src/engine/moves.js` (progress, recall scheduling, `movePlan`), `src/components/Notation.jsx` (abcjs, loaded on demand; wraps to 2 bars a line on phones), `src/components/cards/MoveCards.jsx` (focus, recall and warm-up cards), `src/views/MoveSession.jsx` (the session and library practice).
+- Moves: `src/theory/moves.js` + `abc.js`, `src/engine/moves.js` (progress, recall scheduling, `movePlan`), `src/components/Notation.jsx` (abcjs, loaded on demand; wraps to 2 bars a line on phones), `src/components/cards/MoveCards.jsx` (focus, recall and warm-up cards), `src/views/MoveSession.jsx` (the session and library practice). Terms: `src/theory/terms.js` and `src/views/Terms.jsx`.
 - `src/components/`: shared widgets (`common.jsx`: keyboard, bars, folds, rate row, metronome strip, circle) and `cards/`, one component per card type. `src/views/` holds the six screens.
 - `src/ui.js` holds screen state that isn't saved (`UI`: view, the live card's scratch state, library selection). Handlers mutate `state`/`UI` and call `render()`, which re-renders the app, just as the prototype did. A new card gets fresh `UI.card` state when the item changes.
 
